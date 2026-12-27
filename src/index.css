@@ -1,0 +1,158 @@
+:root { --bar: 52px; --side: 1; --page: #050505; --card: #18181b; --body: 'Onest Variable'; --head: 'Archivo Variable'; font: 400 16px/1.6 var(--body), 'Segoe UI', system-ui, sans-serif; color: #fff; background: var(--page); color-scheme: dark; -webkit-text-size-adjust: 100%; }
+/* In Arabic everything is mirrored, the stack too. --side turns its direction around. */
+:root[lang='ar'] { --side: -1; --body: 'Readex Pro Variable'; --head: 'Alexandria Variable'; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html.playing { overflow: hidden; }
+body { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+h1, h2, h3, dd, .name, .card b, nav h1 { font-family: var(--head), sans-serif; font-stretch: 112%; font-weight: 700; }
+.only-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* Wide spacing belongs to Latin capitals. It would tear the joined letters of Arabic apart. */
+.kind, dt, .state p:first-child, .turn button { text-transform: uppercase; letter-spacing: 0.2em; }
+[lang='ar'] :is(.kind, dt, .state p:first-child, .turn button) { letter-spacing: 0; }
+
+/* ---------- first screen ---------- */
+.home { position: relative; overflow-x: clip; }
+/* Two soft lights and some grain. Gradients look like blurred circles here and cost a phone nothing. */
+.home::before, .home::after { content: ''; position: absolute; inset: 0 0 auto; height: max(100svh, 700px); pointer-events: none; }
+.home::before { background: radial-gradient(circle 560px at calc(50% + var(--side) * 46%) 12%, rgb(239 68 68 / 0.26), transparent), radial-gradient(circle 520px at calc(50% - var(--side) * 50%) 92%, rgb(59 130 246 / 0.15), transparent); }
+.home::after { opacity: 0.05; background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 400px; }
+.first { position: relative; z-index: 1; display: grid; min-height: 100svh; --edge: 20px; --wide: var(--edge); padding: max(16px, env(safe-area-inset-top)) 0 24px; gap: 22px 0; grid-template: 'top' auto 'say' auto 'stack' auto 'turn' auto 'act' auto 'state' auto / minmax(0, 1fr); }
+.top { grid-area: top; display: flex; justify-content: space-between; align-items: center; padding-inline: var(--edge); }
+.name { display: flex; align-items: center; gap: 12px; font-size: 18px; line-height: 1.2; }
+.name svg { width: 40px; height: 40px; }
+.name circle { fill: #fff; stroke: none; }
+.name path { stroke: #000; }
+.top button { min-height: 42px; padding: 0 22px; border: 1px solid rgb(255 255 255 / 0.2); border-radius: 99px; transition: 0.3s; transition-property: background-color, color; }
+.say { grid-area: say; padding-inline: var(--wide); }
+.kind { display: flex; align-items: center; gap: 16px; font-size: 12px; font-weight: 700; }
+.kind::before { content: ''; width: 48px; height: 1px; background: currentColor; }
+h1 { font-size: var(--big); line-height: 0.98; letter-spacing: -0.05em; text-transform: uppercase; margin-top: 14px; --big: clamp(44px, 14vw, 72px); font-weight: 800; }
+h1 span { display: block; width: fit-content; padding-inline-end: 0.12em; font-style: italic; background: linear-gradient(to right, #fff, #888); background-clip: text; color: transparent; }
+[lang='ar'] h1 { letter-spacing: 0; line-height: 1.24; font-size: calc(var(--big) * 0.84); margin-top: calc(var(--big) * 0.36); }
+/* The gradient only covers the box of the line, so the box has to reach below the dots of the letters. */
+[lang='ar'] h1 span { font-style: normal; padding: 0 0 0.2em; margin-bottom: -0.2em; background-image: linear-gradient(to left, #fff, #888); }
+.line-of-text { max-width: 29em; margin-top: 18px; color: rgb(255 255 255 / 0.62); font-size: 16px; }
+.act { grid-area: act; padding-inline: var(--wide); }
+.buttons { display: flex; flex-wrap: wrap; gap: 14px; }
+.buttons > * { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 32px; border: 1px solid rgb(255 255 255 / 0.12); border-radius: 16px; font-weight: 500; transition: background-color 0.3s, scale 0.2s; }
+.buttons .main { background: #fff; color: #000; font-weight: 700; }
+.buttons > :active { scale: 0.96; }
+.buttons svg { width: 24px; height: 24px; flex: none; }
+[dir='rtl'] :is(.buttons, .go) path { transform: scaleX(-1); transform-origin: center; transform-box: view-box; }
+dl { display: flex; gap: 56px; margin-top: 32px; padding: 26px 0 0; border-top: 1px solid rgb(255 255 255 / 0.1); max-width: 576px; }
+dl div { display: flex; flex-direction: column-reverse; }
+dd { font-size: 30px; line-height: 1.2; }
+dt, .state p:first-child { font-size: 12px; color: rgb(255 255 255 / 0.58); }
+.state { grid-area: state; padding-inline: var(--edge); font-size: 13px; font-weight: 600; }
+.state p:last-child { display: flex; align-items: center; gap: 8px; }
+.state p:last-child::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #71717a; }
+.state p.some::before { background: #22c55e; }
+.turn { grid-area: turn; display: flex; justify-content: center; gap: 6px; }
+.turn button { min-height: 44px; min-width: 84px; padding: 0 12px; font-size: 12px; font-weight: 500; color: rgb(255 255 255 / 0.68); transition: color 0.3s; }
+[lang='ar'] :is(.kind, dt, .state p:first-child, .turn button) { font-size: 14px; }
+
+/* ---------- a card ---------- */
+.card { display: flex; flex-direction: column; overflow: hidden; border-radius: 32px; background: var(--card); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); position: relative; }
+.card::after { content: ''; position: absolute; inset: 0; border: 1px solid rgb(255 255 255 / 0.12); border-radius: inherit; transition: border-color 0.3s; pointer-events: none; }
+.pic { display: block; position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; }
+.pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pic::after { content: ''; position: absolute; inset: 60% 0 0; background: linear-gradient(transparent, var(--card)); }
+.text { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; padding: 6px var(--pad) var(--pad); --pad: 28px; }
+.card h3 { font-size: var(--title, 24px); line-height: 1.25; letter-spacing: -0.02em; font-weight: 650; }
+.card b { font-size: var(--title, 24px); line-height: 1.25; color: var(--accent); }
+[lang='ar'] .card h3 { letter-spacing: 0; font-size: calc(var(--title, 24px) * 0.88); line-height: calc(var(--title, 24px) * 1.35); }
+.text p, .line, .facts { grid-column: 1 / -1; }
+.text p { margin-top: 8px; color: rgb(255 255 255 / 0.66); font-size: 15px; }
+.line { height: 3px; margin-top: 16px; border-radius: 2px; background: rgb(255 255 255 / 0.12); overflow: hidden; }
+.line i { display: block; height: 100%; background: var(--accent); }
+.facts { display: flex; align-items: center; gap: 14px; margin-top: 14px; font-size: 14px; color: rgb(255 255 255 / 0.66); }
+.facts .go { display: inline-flex; align-items: center; gap: 8px; margin-inline-end: auto; font-weight: 700; font-size: 15px; color: #fff; }
+.go svg { width: 12px; height: 12px; fill: var(--accent); stroke: none; }
+
+/* ---------- the stack ---------- */
+/* Every card lies one step further up and to the side than the one in front of it, and all of them lean by four degrees. */
+.stack { grid-area: stack; justify-self: center; --step: 9px; --h: clamp(320px, 43svh, 420px); touch-action: pan-y; --w: min(100vw - 2 * var(--edge) - 6 * var(--step), 400px); padding-block: calc(var(--w) * 0.035); }
+.stack > div { position: relative; width: calc(var(--w) + 6 * var(--step)); height: calc(var(--h) + 6 * var(--step)); }
+.stack .card { position: absolute; inset-block-end: 0; inset-inline-start: 0; width: var(--w); height: var(--h); transform: translate(calc(var(--side) * var(--place) * var(--step)), calc(var(--place) * var(--step) * -1)) skewY(calc(var(--side) * 4deg)); will-change: transform; user-select: none; }
+/* The further back, the darker. */
+.stack .card::after { background: rgb(5 5 5 / calc(var(--place) * 0.1)); transition: border-color 0.3s, background-color 0.6s; }
+
+/* ---------- all games ---------- */
+.all { position: relative; z-index: 1; max-width: 1344px; margin: 0 auto; padding: 40px 20px 64px; outline: none; }
+.all h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.2; letter-spacing: -0.03em; margin-bottom: 24px; }
+[lang='ar'] .all h2 { letter-spacing: 0; }
+.all ul { list-style: none; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); }
+.all .card { height: 100%; }
+.all .pic { flex: none; aspect-ratio: 16 / 10; }
+.all .text { flex: 1; grid-template-rows: auto 1fr; }
+@media (min-width: 640px) {
+  .all ul { --cols: 2; }
+  /* Seven cards: the first one takes a whole row, and the other six fill the rest. */
+  .all li:first-child { grid-column: 1 / -1; }
+  .all li:first-child .card { flex-direction: row; --title: 32px; }
+  .all li:first-child .pic { flex: 1.7 1 0; aspect-ratio: auto; min-height: 340px; }
+  .all li:first-child .pic::after { inset: 0; inset-inline-start: 70%; background: linear-gradient(to right, transparent, var(--card)); }
+  [dir='rtl'] .all li:first-child .pic::after { background: linear-gradient(to left, transparent, var(--card)); }
+  .all li:first-child .text { flex: 1 1 0; align-content: end; grid-template-rows: none; padding-top: var(--pad); }
+}
+@media (min-width: 1000px) { .all ul { --cols: 3; } }
+
+@media (min-width: 900px) {
+  .first { --edge: 32px; --wide: max(32px, (100vw - 1280px) / 2 + 32px); padding-block: clamp(20px, 3.5svh, 32px); row-gap: clamp(10px, 2.4svh, 22px); grid-template: 'top top' min-content 'say stack' auto 'act stack' auto 'state turn' min-content / minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; }
+  .say { align-self: end; padding-inline-end: 0; }
+  .act { align-self: start; padding-inline-end: 0; padding-top: clamp(0px, 2svh, 16px); }
+  dl { margin-top: clamp(20px, 5svh, 48px); padding-top: clamp(18px, 4svh, 40px); }
+  h1 { --big: clamp(52px, min(7vw, 11.5svh), 128px); }
+  .line-of-text { font-size: 18px; }
+  .stack { align-self: center; --h: clamp(340px, min(57.8svh, 39vw), 640px); --w: calc(var(--h) * 0.846); --step: calc(var(--h) / 24); }
+  .stack .card { --title: clamp(22px, var(--h) / 18, 29px); }
+  .stack .text { --pad: calc(var(--h) / 15); }
+  .state { align-self: end; }
+  .turn { justify-self: end; align-self: end; margin-bottom: -12px; padding-inline-end: calc(var(--edge) - 12px); }
+}
+@media (hover: hover) {
+  .top button:hover { background: #fff; color: #000; }
+  .buttons a:hover { background: rgb(255 255 255 / 0.07); }
+  .buttons .main:hover { background: #d4d4d8; }
+  .turn button:hover { color: #fff; }
+  .card:hover::after { border-color: var(--accent); }
+}
+
+/* ---------- a game ---------- */
+.player { position: fixed; inset: 0; z-index: 2; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); background: var(--page); }
+.player[hidden] { display: none; }
+nav { display: flex; align-items: center; gap: 4px; min-height: var(--bar); padding: env(safe-area-inset-top) 8px 0; }
+nav a, nav button { display: flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 22px; font-weight: 500; font-size: 15px; white-space: nowrap; transition: background-color 0.3s; }
+nav a:hover, nav button:hover { background: rgb(255 255 255 / 0.1); }
+nav svg { width: 20px; height: 20px; flex: none; }
+nav button { justify-content: center; margin-inline-start: auto; }
+nav h1 { font-size: 16px; line-height: 34px; letter-spacing: 0; text-transform: none; margin: 0; font-weight: 650; min-width: 0; padding-inline: 14px; border-inline-start: 1px solid rgb(255 255 255 / 0.2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[lang='ar'] nav h1 { font-size: 15px; line-height: 34px; margin: 0; }
+nav :focus-visible { outline-offset: -3px; }
+[dir='rtl'] .turn-arrow { transform: scaleX(-1); }
+.stage { position: relative; min-height: 0; overflow: hidden; background: var(--card); }
+.stage iframe, .poster, .poster img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.poster { display: grid; align-items: end; justify-items: start; padding: 24px; transition: opacity 0.35s, visibility 0.35s; }
+.poster.gone { opacity: 0; visibility: hidden; }
+.poster img { object-fit: cover; }
+.poster p, .poster > div { position: relative; padding: 14px 22px; background: var(--card); border-radius: 20px; font-weight: 500; max-width: 440px; }
+.poster > div { padding: 22px 24px; }
+.poster > div p { padding: 0; }
+.poster > div button { margin-top: 16px; min-height: 46px; padding: 0 22px; border-radius: 14px; background: #fff; color: #000; font-weight: 700; }
+@media (max-height: 480px) { :root { --bar: 44px; } }
+
+/* ---------- movements ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  :is(h1, .line-of-text, .buttons, dl) { animation: arrive 0.8s ease-out both; }
+  .line-of-text { animation-delay: 0.15s; } .buttons { animation-delay: 0.3s; } dl { animation-delay: 0.45s; }
+}
+@keyframes arrive { from { opacity: 0; translate: 0 30px; } }
+/* From the card into the game and back. */
+::view-transition-group(picture) { animation-duration: 0.46s; animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); }
+::view-transition-old(picture), ::view-transition-new(picture) { height: 100%; object-fit: cover; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; }

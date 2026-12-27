@@ -1,0 +1,6 @@
+node_modules
+dist
+.vitest
+# Built games, collected by "npm run games"
+public/games
+.games
