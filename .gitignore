@@ -4,3 +4,5 @@ dist
 # Built games, collected by "npm run games"
 public/games
 .games
+# The copy for computers without internet, made by "npm run offline"
+offline-copy

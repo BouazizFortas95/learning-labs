@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "offline": "npm run build && node scripts/offline.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

@@ -48,6 +48,19 @@ The progress in these pictures is made up.
 
 The production build must be opened through a web server, not as a local file.
 
+## A copy without internet
+
+    npm run games
+    npm run offline    # writes offline-copy/, on Windows only
+
+This makes a folder, and a .zip of it, for a classroom without internet. It holds all games, a guide for the teacher in Arabic, and a small program that serves them. Nothing has to be installed on Windows 10 or 11. The copy starts in Arabic and can be switched to English.
+
+- The program answers only its own computer. With the button "شارك مع القاعة" the teacher can open the games to the other computers on the same network, until it is pressed again.
+- It hands out the files of the games and nothing else, and it cannot write. Its source is `offline/Program.cs`. It is not signed, so Windows can warn about an unknown publisher.
+- Progress stays in the browser of each player and belongs to the address, so it is separate from the progress on the website.
+
+Tested on one computer, with every other website blocked. Sharing has not been tested in a real classroom network yet.
+
 ## Structure
 
 | Folder | Purpose |
@@ -58,6 +71,7 @@ The production build must be opened through a web server, not as a local file.
 | `src/i18n` | All text in both languages |
 | `src/pictures` | Pictures of the games for the cards |
 | `scripts/games.mjs` | Collects the games |
+| `scripts/offline.mjs`, `offline` | The copy without internet: builder, program, guide for the teacher |
 
 The games know nothing about this app. Each one runs unchanged in a frame.
 
