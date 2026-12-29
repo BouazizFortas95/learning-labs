@@ -1,7 +1,7 @@
 [
   { "id": "pc-building-simulator", "tag": "v1.1.0", "tasks": 24 },
   { "id": "network-simulator", "tag": "v1.1.0", "tasks": 22 },
-  { "id": "electronics-lab", "tag": "v1.0.0", "tasks": 23 },
+  { "id": "electronics-lab", "tag": "v1.1.0", "tasks": 23 },
   { "id": "logic-lab", "tag": "v1.0.0", "tasks": 23 },
   { "id": "robot-workshop", "tag": "v1.0.0", "tasks": 23 },
   { "id": "smart-home-lab", "tag": "v1.0.1", "tasks": 23 },
