@@ -51,7 +51,7 @@ The production build must be opened through a web server, not as a local file.
 
 ## A copy without internet
 
-**[Download the .zip](https://github.com/BouazizFortas95/learning-labs/releases/tag/v1.1.0)** (under "Assets"), extract it, and start `ابدأ.exe`. This file is from version 1.1.0 and holds the first seven games, without the Digital Safety Lab. A copy that you make yourself holds all eight:
+**[Download the .zip](https://github.com/BouazizFortas95/learning-labs/releases/tag/v1.2.1)** (under "Assets"), extract it, and start `ابدأ.exe`. It holds all eight games. You can also make the copy yourself:
 
     npm run games
     npm run offline    # writes offline-copy/, on Windows only
