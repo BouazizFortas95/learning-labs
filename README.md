@@ -50,6 +50,8 @@ The production build must be opened through a web server, not as a local file.
 
 ## A copy without internet
 
+**[Download the .zip](https://github.com/BouazizFortas95/learning-labs/releases/tag/v1.1.0)** (under "Assets"), extract it, and start `ابدأ.exe`. To make it yourself:
+
     npm run games
     npm run offline    # writes offline-copy/, on Windows only
 

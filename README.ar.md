@@ -65,6 +65,8 @@ npm run dev
 
 ## نسخة دون إنترنت
 
+**[نزّل الملف المضغوط](https://github.com/BouazizFortas95/learning-labs/releases/tag/v1.1.0)** من قسم Assets، واستخرجه، ثم شغّل `ابدأ.exe`. ولإنشائه بنفسك:
+
 ```bash
 npm run games
 npm run offline
