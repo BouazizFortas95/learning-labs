@@ -75,11 +75,12 @@ dt, .state p:first-child { font-size: 12px; color: rgb(255 255 255 / 0.58); }
 
 /* ---------- the stack ---------- */
 /* Every card lies one step further up and to the side than the one in front of it, and all of them lean by four degrees. */
-.stack { grid-area: stack; justify-self: center; --step: 9px; --h: clamp(320px, 43svh, 420px); touch-action: pan-y; --w: min(100vw - 2 * var(--edge) - 6 * var(--step), 400px); padding-block: calc(var(--w) * 0.035); }
-.stack > div { position: relative; width: calc(var(--w) + 6 * var(--step)); height: calc(var(--h) + 6 * var(--step)); }
+/* --deep is the number of cards behind the front one. The whole stack stays as deep as it is, however many games there are. */
+.stack { grid-area: stack; justify-self: center; --step: calc(54px / var(--deep)); --h: clamp(320px, 43svh, 420px); touch-action: pan-y; --w: min(100vw - 2 * var(--edge) - var(--deep) * var(--step), 400px); padding-block: calc(var(--w) * 0.035); }
+.stack > div { position: relative; width: calc(var(--w) + var(--deep) * var(--step)); height: calc(var(--h) + var(--deep) * var(--step)); }
 .stack .card { position: absolute; inset-block-end: 0; inset-inline-start: 0; width: var(--w); height: var(--h); transform: translate(calc(var(--side) * var(--place) * var(--step)), calc(var(--place) * var(--step) * -1)) skewY(calc(var(--side) * 4deg)); will-change: transform; user-select: none; }
 /* The further back, the darker. */
-.stack .card::after { background: rgb(5 5 5 / calc(var(--place) * 0.1)); transition: border-color 0.3s, background-color 0.6s; }
+.stack .card::after { background: rgb(5 5 5 / calc(var(--place) * 0.6 / var(--deep))); transition: border-color 0.3s, background-color 0.6s; }
 
 /* ---------- all games ---------- */
 .all { position: relative; z-index: 1; max-width: 1344px; margin: 0 auto; padding: 40px 20px 64px; outline: none; }
@@ -91,15 +92,17 @@ dt, .state p:first-child { font-size: 12px; color: rgb(255 255 255 / 0.58); }
 .all .text { flex: 1; grid-template-rows: auto 1fr; }
 @media (min-width: 640px) {
   .all ul { --cols: 2; }
-  /* Seven cards: the first one takes a whole row, and the other six fill the rest. */
-  .all li:first-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  .all ul { --cols: 3; }
+  /* Eight cards in three columns: the first one is two columns wide, so that all three rows are full. */
+  .all li:first-child { grid-column: span 2; }
   .all li:first-child .card { flex-direction: row; --title: 32px; }
   .all li:first-child .pic { flex: 1.7 1 0; aspect-ratio: auto; min-height: 340px; }
   .all li:first-child .pic::after { inset: 0; inset-inline-start: 70%; background: linear-gradient(to right, transparent, var(--card)); }
   [dir='rtl'] .all li:first-child .pic::after { background: linear-gradient(to left, transparent, var(--card)); }
   .all li:first-child .text { flex: 1 1 0; align-content: end; grid-template-rows: none; padding-top: var(--pad); }
 }
-@media (min-width: 1000px) { .all ul { --cols: 3; } }
 
 @media (min-width: 900px) {
   .first { --edge: 32px; --wide: max(32px, (100vw - 1280px) / 2 + 32px); padding-block: clamp(20px, 3.5svh, 32px); row-gap: clamp(10px, 2.4svh, 22px); grid-template: 'top top' min-content 'say stack' auto 'act stack' auto 'state turn' min-content / minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; }
@@ -108,7 +111,7 @@ dt, .state p:first-child { font-size: 12px; color: rgb(255 255 255 / 0.58); }
   dl { margin-top: clamp(20px, 5svh, 48px); padding-top: clamp(18px, 4svh, 40px); }
   h1 { --big: clamp(52px, min(7vw, 11.5svh), 128px); }
   .line-of-text { font-size: 18px; }
-  .stack { align-self: center; --h: clamp(340px, min(57.8svh, 39vw), 640px); --w: calc(var(--h) * 0.846); --step: calc(var(--h) / 24); }
+  .stack { align-self: center; --h: clamp(340px, min(57.8svh, 39vw), 640px); --w: calc(var(--h) * 0.846); --step: calc(var(--h) / 4 / var(--deep)); }
   .stack .card { --title: clamp(22px, var(--h) / 18, 29px); }
   .stack .text { --pad: calc(var(--h) / 15); }
   .state { align-self: end; }

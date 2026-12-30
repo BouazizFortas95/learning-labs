@@ -45,7 +45,7 @@ export default function Stack({ T, cards, front, setFront, away, moving, chosen 
   useEffect(() => { if (!auto || busy || away || !seen) return; const t = setInterval(() => { if (!document.hidden) next(); }, TIME.rest); return () => clearInterval(t); }, [auto, busy, away, seen, next]);
 
   return <>
-    <section className="stack" aria-label={T.stack} onPointerEnter={(e) => e.pointerType === 'mouse' && setBusy(true)} onPointerLeave={() => setBusy(false)}
+    <section className="stack" style={{ '--deep': n - 1 } as CSSProperties} aria-label={T.stack} onPointerEnter={(e) => e.pointerType === 'mouse' && setBusy(true)} onPointerLeave={() => setBusy(false)}
       onPointerDown={(e) => { finger.current = e.pointerType === 'mouse' ? null : { x: e.clientX, y: e.clientY }; }} onPointerUp={(e) => lift(e.clientX, e.clientY)} onFocus={() => setBusy(true)} onBlur={() => setBusy(false)}>
       <div ref={box}>{cards.map((c, i) => {
         const place = placeOf(i, front, n);

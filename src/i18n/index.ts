@@ -2,7 +2,7 @@ import type { Lang } from '../engine/saved';
 
 const en = {
   title: 'Learning Labs',
-  kind: 'Seven 3D games', head: ['Learn by', 'doing'],
+  kind: 'Eight 3D games', head: ['Learn by', 'doing'],
   line: 'Build a computer, wire a house, teach a robot. Every lab is a game in which you find out for yourself how things work.',
   other: 'العربية', otherLang: 'ar',
   see: 'All labs', go: 'Continue: {name}', labsWord: 'Labs', tasksWord: 'Tasks', progress: 'Your progress', none: 'Nothing done yet', stack: 'Games in a stack', before: 'Previous', next: 'Next', hold: 'Pause', move: 'Play',
@@ -17,12 +17,13 @@ const en = {
     'robot-workshop': ['Robot Workshop', 'Build a robot on two wheels and teach it to follow a line.'],
     'smart-home-lab': ['Smart Home Lab', 'Fit a house with lamps and sensors, then live in it for a day to test your rules.'],
     'solar-power-lab': ['Solar Power Lab', 'Run a cabin on power from the sun and get it through the grey days.'],
+    'digital-safety-lab': ['Digital Safety Lab', 'Give every door its own key, let a week pass and see what holds.'],
   } as Record<string, [name: string, text: string]>,
 };
 export type Dict = typeof en;
 const ar: Dict = {
   title: 'مختبرات التعلّم',
-  kind: 'سبع ألعاب ثلاثية الأبعاد', head: ['تعلّم', 'بالتجربة'],
+  kind: 'ثماني ألعاب ثلاثية الأبعاد', head: ['تعلّم', 'بالتجربة'],
   line: 'اجمع حاسوبًا، وجهّز بيتًا، وعلّم روبوتًا. كل مختبر لعبة تكتشف فيها بنفسك كيف تعمل الأشياء.',
   other: 'English', otherLang: 'en',
   see: 'كل المختبرات', go: 'تابع: {name}', labsWord: 'مختبرات', tasksWord: 'مهمة', progress: 'تقدّمك', none: 'لم تُنجز أي مهمة بعد', stack: 'رزمة الألعاب', before: 'السابق', next: 'التالي', hold: 'إيقاف', move: 'تشغيل',
@@ -37,6 +38,7 @@ const ar: Dict = {
     'robot-workshop': ['ورشة الروبوت', 'ابنِ روبوتًا بعجلتين، وعلّمه أن يتبع خطًّا.'],
     'smart-home-lab': ['مختبر المنزل الذكي', 'جهّز بيتًا بالمصابيح والحساسات، ثم عِش فيه يومًا لتختبر قواعدك.'],
     'solar-power-lab': ['مختبر الطاقة الشمسية', 'شغّل كوخًا بكهرباء الشمس، واجتز به الأيام الغائمة.'],
+    'digital-safety-lab': ['مختبر الأمان الرقمي', 'أعطِ كل باب مفتاحه، ثم دع أسبوعًا يمر وانظر ما الذي يصمد.'],
   },
 };
 export const dicts: Record<Lang, Dict> = { en, ar };

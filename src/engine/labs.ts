@@ -4,6 +4,7 @@ export interface Lab { id: string; /** published version, used by "npm run games
 const ACCENT: Record<string, string> = {
   'pc-building-simulator': '#ece7dc', 'network-simulator': '#5ba4ff', 'electronics-lab': '#3cdca0', 'logic-lab': '#ffa3ad',
   'robot-workshop': '#ff5a5f', 'smart-home-lab': '#b993ff', 'solar-power-lab': '#ffb52e',
+  'digital-safety-lab': '#7ce3ee',
 };
 export const LABS: Lab[] = list.map((l) => ({ ...l, accent: ACCENT[l.id] }));
 export const labOf = (id: string) => LABS.find((l) => l.id === id);
