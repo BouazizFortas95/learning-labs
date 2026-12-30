@@ -5,7 +5,7 @@
 export type Lang = 'en' | 'ar';
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
 type Bag = Record<string, unknown>;
-const PC = 'pc-building-simulator', OWN = 'learning-labs', PASS = 60;
+const PC = 'pc-building-simulator', SEA = 'algorithm-harbour', OWN = 'learning-labs', PASS = 60;
 
 const bag = (x: unknown): Bag => (x && typeof x === 'object' && !Array.isArray(x) ? (x as Bag) : {});
 const read = (store: Store, key: string): Bag => { try { return bag(JSON.parse(store.getItem(key) ?? '{}')); } catch { return {}; } };
@@ -14,9 +14,10 @@ const isLang = (x: unknown): x is Lang => x === 'en' || x === 'ar';
 /** The PC game wraps its data as { state, version }. */
 const inner = (id: string, saved: Bag) => (id === PC ? bag(saved.state) : saved);
 
-/** Number of finished tasks. An exam counts once it is passed. */
+/** Number of finished tasks. An exam counts once it is passed, and an algorithm once it has all three stars (1 + 2 + 4). */
 export function doneIn(store: Store, id: string): number {
-  const s = inner(id, read(store, id)), best = Object.entries(bag(s.best)).filter(([k, n]) => typeof n === 'number' && (/^(exam|challenge):/.test(k) ? n >= PASS : /^(mission|fault|trouble):/.test(k) && n > 0)).length;
+  const s = inner(id, read(store, id)); if (id === SEA) return Object.values(bag(s.stars)).filter((n) => n === 7).length;
+  const best = Object.entries(bag(s.best)).filter(([k, n]) => typeof n === 'number' && (/^(exam|challenge):/.test(k) ? n >= PASS : /^(mission|fault|trouble):/.test(k) && n > 0)).length;
   // The PC game's ten lessons can be done with several sets of parts: "atx-intel:3". Each lesson counts once.
   return best + (id === PC ? new Set(Object.keys(bag(s.levels)).map((k) => k.split(':')[1])).size : 0);
 }

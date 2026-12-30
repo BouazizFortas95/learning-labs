@@ -13,6 +13,7 @@ describe('progress', () => {
   it('counts a lesson of the PC game once, whichever parts were used', () => {
     put(PC, { state: { levels: { 'atx-intel:1': 0, 'matx-amd:1': 2, 'atx-intel:2': 1 }, best: { 'trouble:silent': 1, 'exam:office': 91, 'challenge:office': 30 } }, version: 1 }); expect(doneIn(store, PC)).toBe(4);
   });
+  it('counts an algorithm once it has all three stars', () => { put('algorithm-harbour', { lang: 'ar', stars: { deliver: 7, swap: 3, heap: 7, sat: 4 } }); expect(doneIn(store, 'algorithm-harbour')).toBe(2); expect(langIn(store, 'algorithm-harbour')).toBe('ar'); });
   it.each(['', 'null', '[]', '7', '{', '{"best":[1,2]}', '{"best":{"mission:a":"x"}}', '{"state":null}'])('takes damaged data %j for no progress', (text) => { for (const id of IDS) { data[id] = text; expect(doneIn(store, id)).toBe(0); expect(langIn(store, id)).toBeNull(); } });
 });
 

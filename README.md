@@ -2,16 +2,16 @@
 
 # Learning Labs
 
-Eight 3D learning games in one app. They lie on the start page as a stack of cards; choose one and it opens right there. Leave it whenever you like: it waits, paused, until you come back. English and Arabic.
+Nine learning games in one app. They lie on the start page as a stack of cards; choose one and it opens right there. Leave it whenever you like: it waits, paused, until you come back. English and Arabic.
 
 ## Screenshots
 
-![The start page: a stack of eight cards, with the Smart Home Lab in front](docs/screenshots/home.jpg)
+![The start page: a stack of nine cards, with the Smart Home Lab in front](docs/screenshots/home.jpg)
 
 | | |
 | --- | --- |
-| ![The front card falling while the next one comes forward](docs/screenshots/turn.jpg) The front card falls and slips behind the others | ![All eight games in a grid](docs/screenshots/grid.jpg) Below the stack: all games at a glance, with your progress |
-| ![The Digital Safety Lab opened inside the app](docs/screenshots/game.jpg) A game, opened inside the app | <img src="docs/screenshots/mobile.jpg" width="240" alt="Phone layout"> <img src="docs/screenshots/ar/mobile.jpg" width="240" alt="Phone layout in Arabic"> |
+| ![The front card falling while the next one comes forward](docs/screenshots/turn.jpg) The front card falls and slips behind the others | ![All nine games in a grid](docs/screenshots/grid.jpg) Below the stack: all games at a glance, with your progress |
+| ![Algorithm Harbour opened inside the app](docs/screenshots/game.jpg) A game, opened inside the app | <img src="docs/screenshots/mobile.jpg" width="240" alt="Phone layout"> <img src="docs/screenshots/ar/mobile.jpg" width="240" alt="Phone layout in Arabic"> |
 
 The progress in these pictures is made up.
 
@@ -27,6 +27,7 @@ The progress in these pictures is made up.
 | [Smart Home Lab](https://github.com/BouazizFortas95/smart-home-lab) | Fit a house with lamps and sensors, then live in it for a day | 23 |
 | [Solar Power Lab](https://github.com/BouazizFortas95/solar-power-lab) | Run a cabin on power from the sun and get it through the grey days | 23 |
 | [Digital Safety Lab](https://github.com/BouazizFortas95/digital-safety-lab) | Give every account its own key, let a week pass and see which doors hold | 23 |
+| [Algorithm Harbour](https://github.com/BouazizFortas95/algorithm-harbour) | Cross the Sea of Algorithms, from the first step of a crane to doctoral level | 116 |
 
 ## How it behaves
 
@@ -39,7 +40,7 @@ The progress in these pictures is made up.
 ## Run
 
     npm install
-    npm run games      # builds the eight games into public/games (needs git)
+    npm run games      # builds the nine games into public/games (needs git)
     npm run dev        # development server
     npm run build      # production files in dist/
     npm run preview    # serve the production build
@@ -51,7 +52,7 @@ The production build must be opened through a web server, not as a local file.
 
 ## A copy without internet
 
-**[Download the .zip](https://github.com/BouazizFortas95/learning-labs/releases/tag/v1.2.1)** (under "Assets"), extract it, and start `ابدأ.exe`. It holds all eight games. You can also make the copy yourself:
+**[Download the .zip](https://github.com/BouazizFortas95/learning-labs/releases/tag/v1.2.1)** (under "Assets"), extract it, and start `ابدأ.exe`. This file is from version 1.2.1 and holds the first eight games, without Algorithm Harbour, which can be downloaded [as one file](https://github.com/BouazizFortas95/algorithm-harbour/releases/latest). A copy that you make yourself holds all nine:
 
     npm run games
     npm run offline    # writes offline-copy/, on Windows only

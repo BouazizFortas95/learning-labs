@@ -93,15 +93,17 @@ dt, .state p:first-child { font-size: 12px; color: rgb(255 255 255 / 0.58); }
 @media (min-width: 640px) {
   .all ul { --cols: 2; }
 }
-@media (min-width: 1000px) {
-  .all ul { --cols: 3; }
-  /* Eight cards in three columns: the first one is two columns wide, so that all three rows are full. */
-  .all li:first-child { grid-column: span 2; }
-  .all li:first-child .card { flex-direction: row; --title: 32px; }
-  .all li:first-child .pic { flex: 1.7 1 0; aspect-ratio: auto; min-height: 340px; }
+@media (min-width: 640px) and (max-width: 999.9px) {
+  /* Nine cards in two columns: the first one takes a whole row, so that the other eight fill the rest. Three columns are full by themselves. */
+  .all li:first-child { grid-column: 1 / -1; }
+  .all li:first-child .card { flex-direction: row; --title: 28px; }
+  .all li:first-child .pic { flex: 1.5 1 0; aspect-ratio: auto; min-height: 300px; }
   .all li:first-child .pic::after { inset: 0; inset-inline-start: 70%; background: linear-gradient(to right, transparent, var(--card)); }
   [dir='rtl'] .all li:first-child .pic::after { background: linear-gradient(to left, transparent, var(--card)); }
   .all li:first-child .text { flex: 1 1 0; align-content: end; grid-template-rows: none; padding-top: var(--pad); }
+}
+@media (min-width: 1000px) {
+  .all ul { --cols: 3; }
 }
 
 @media (min-width: 900px) {
