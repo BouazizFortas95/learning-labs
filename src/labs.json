@@ -5,5 +5,5 @@
   { "id": "logic-lab", "tag": "v1.1.0", "tasks": 23 },
   { "id": "robot-workshop", "tag": "v1.1.0", "tasks": 23 },
   { "id": "smart-home-lab", "tag": "v1.1.0", "tasks": 23 },
-  { "id": "solar-power-lab", "tag": "v1.0.0", "tasks": 23 }
+  { "id": "solar-power-lab", "tag": "v1.1.0", "tasks": 23 }
 ]
